@@ -37,6 +37,12 @@ Use Go 1.24 ou superior, Docker com Compose e, para o receiver, Python com a bib
    go run ./cmd/middleware
    ```
 
+### Separar o TTS de teste do TTS da Unioeste
+
+Use as mesmas variáveis (`TTS_ENDPOINT`, `TTS_USER`, `TTS_PASSWORD` e `TTS_TOPIC`) em dois ambientes de execução separados. No teste, configure as quatro para a aplicação de testes; na Unioeste, configure as quatro para a aplicação de produção. Não misture o endpoint, o usuário ou o tópico de um ambiente com a chave do outro.
+
+`TTS_PASSWORD` não tem valor padrão. Injete a chave somente no ambiente do processo, sem incluí-la no Git. Ao configurar a Unioeste, use o endpoint MQTT com TLS informado pelo console da aplicação.
+
 Se a conexão inicial com o TTS falhar, o middleware ativa uma simulação de telemetria para exercitar o analisador. Esse modo registra sintomas artificiais de falha e não gera mensagens para o receiver.
 
 | Serviço | Endereço padrão no host |
